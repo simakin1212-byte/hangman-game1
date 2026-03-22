@@ -12,6 +12,7 @@ words_by_difficulty = {
         "Искусство": ["АБСТРАКЦИЯ", "ИМПРЕССИОНИЗМ", "СИМФОНИЯ", "ФРЕСКА", "МОЗАИКА", "СЮРРЕАЛИЗМ"]
     }
 }
+
 all_words = []
 for diff in words_by_difficulty.values():
     for cat_words in diff.values():

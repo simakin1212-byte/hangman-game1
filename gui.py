@@ -18,6 +18,10 @@ class HangmanGUI:
         self.setup_ui()
         self.update_display()
 
+        # Загрузка темы
+        self.current_theme = utils.load_theme()
+        self.apply_theme(self.current_theme)
+
     def get_max_wrong(self):
         return {"easy": 8, "medium": 6, "hard": 4}[self.difficulty]
 
@@ -50,6 +54,9 @@ class HangmanGUI:
 
         self.export_button = tk.Button(top_frame, text="Экспорт", command=self.export_stats)
         self.export_button.pack(side=tk.RIGHT, padx=5)
+
+        self.theme_button = tk.Button(top_frame, text="Тема", command=self.toggle_theme)
+        self.theme_button.pack(side=tk.RIGHT, padx=5)
 
         # Игровое поле
         self.word_label = tk.Label(self.root, text="", font=("Courier", 28))
@@ -226,3 +233,31 @@ class HangmanGUI:
     def export_stats(self):
         filename = utils.export_stats_to_txt()
         messagebox.showinfo("Экспорт", f"Статистика сохранена в файл\n{filename}")
+
+    def toggle_theme(self):
+        new_theme = "dark" if self.current_theme == "light" else "light"
+        utils.save_theme(new_theme)
+        self.current_theme = new_theme
+        self.apply_theme(new_theme)
+
+    def apply_theme(self, theme):
+        if theme == "dark":
+            bg = "#2e2e2e"
+            fg = "#ffffff"
+            entry_bg = "#3e3e3e"
+            btn_bg = "#4e4e4e"
+        else:
+            bg = "#f0f0f0"
+            fg = "#000000"
+            entry_bg = "#ffffff"
+            btn_bg = "#e0e0e0"
+
+        self.root.configure(bg=bg)
+        self.word_label.configure(bg=bg, fg=fg)
+        self.gallows_label.configure(bg=bg, fg=fg)
+        self.attempts_label.configure(bg=bg, fg=fg)
+        self.used_label.configure(bg=bg, fg=fg)
+        self.letter_entry.configure(bg=entry_bg, fg=fg, insertbackground=fg)
+        for btn in [self.guess_button, self.hint_button, self.new_game_button,
+                    self.stats_button, self.export_button, self.theme_button]:
+            btn.configure(bg=btn_bg, fg=fg)

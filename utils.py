@@ -3,6 +3,7 @@ import os
 
 DATA_DIR = "data"
 STATS_FILE = os.path.join(DATA_DIR, "stats.json")
+SETTINGS_FILE = os.path.join(DATA_DIR, "settings.json")
 
 def ensure_data_dir():
     if not os.path.exists(DATA_DIR):
@@ -45,3 +46,21 @@ def export_stats_to_txt():
         f.write(f"Максимальная серия: {stats['max_streak']}\n")
         f.write("===============================\n")
     return filename
+
+def load_theme():
+    ensure_data_dir()
+    if os.path.exists(SETTINGS_FILE):
+        with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
+            settings = json.load(f)
+            return settings.get("theme", "light")
+    return "light"
+
+def save_theme(theme):
+    ensure_data_dir()
+    settings = {}
+    if os.path.exists(SETTINGS_FILE):
+        with open(SETTINGS_FILE, "r", encoding="utf-8") as f:
+            settings = json.load(f)
+    settings["theme"] = theme
+    with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=4)
